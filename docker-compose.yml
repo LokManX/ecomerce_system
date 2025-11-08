@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  # ---------------- ORDER SERVICE  ----------------
+  order_service:
+    build: ./order_service
+    container_name: order_service
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./order_service:/app
+    ports:
+      - "8001:8000"
+
+  # ---------------- INVENTORY SERVICE ----------------
+  inventory_service:
+    build: ./inventory_service
+    container_name: inventory_service
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./inventory_service:/app
+    ports:
+      - "8002:8000"
+
+  # ---------------- CUSTOMER SERVICE ----------------
+  customer_service:
+    build: ./customer_service
+    container_name: customer_service
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./customer_service:/app
+    ports:
+      - "8003:8000"
+      
+  # ---------------- PAYMENT SERVICE ----------------
+  payment_service:
+    build: ./payment_service
+    container_name: payment_service
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./payment_service:/app
+    ports:
+      - "8004:8000"
+
+  # ---------------- SHIPPING SERVICE ----------------
+  shipping_service:
+    build: ./shipping_service
+    container_name: shipping_service
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./shipping_service:/app
+    ports:
+      - "8005:8000"
+
+  # ---------------- NOTIFICATION SERVICE ----------------
+  notification_service:
+    build: ./notification_service
+    container_name: notification_service
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./notification_service:/app
+    ports:
+      - "8006:8000"
